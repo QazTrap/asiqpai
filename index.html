@@ -4693,9 +4693,15 @@ body .track-item-buy{
 
 <main class="app-shell">
     <section class="app-page" id="page-home" data-page="home">
-        <div class="home-hero crown-tap-game home-backend-hero" aria-label="ASIQPAI Home">
-            <img src="images/crow.png" class="logo home-backend-logo" alt="ASIQPAI crown logo" draggable="false">
-            <div class="home-backend-title">ASIQPAI Backend v1.0</div>
+        <div class="home-hero crown-tap-game" aria-label="ASIQPAI Home">
+            <div class="crown-balance-panel">
+                <span class="crown-balance-label">CROWN BALANCE</span>
+                <span id="crownBalanceCounter">0</span>
+            </div>
+            <button id="crown" type="button" aria-label="Тапните по короне, чтобы заработать CROWN">
+                <img src="images/crow.png" class="logo" alt="" draggable="false">
+            </button>
+            <div class="crown-tap-hint">TAP TO EARN</div>
         </div>
 
         <div class="artist-card" id="submissionCard" aria-live="polite" data-paid-action hidden>
