@@ -4565,11 +4565,12 @@ body .track-item-buy{
 .crown-fx.spark{width:var(--size);height:var(--size);background:linear-gradient(135deg,#fff 5%,var(--color) 55%,transparent);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 4px var(--color));}
 .crown-fx.gift{text-shadow:none;filter:drop-shadow(0 2px 4px #000) drop-shadow(0 0 5px var(--color))}
 @keyframes crown-fx-flight{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}12%{opacity:1}45%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(.65)}}
-@media(prefers-reduced-motion:reduce){.crown-fx{display:none}}
+@media(prefers-reduced-motion:reduce){.crown-fx{animation:none!important;opacity:1;transform:translate(-50%,-50%)}}
 </style>
 </head>
 <body>
 <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+<div id="crown-effects" aria-hidden="true"></div>
 
 <main class="app-shell">
     <section class="app-page" id="page-home" data-page="home">
@@ -4578,7 +4579,6 @@ body .track-item-buy{
                 <img src="images/crow.png" class="logo home-backend-logo" alt="ASIQPAI" draggable="false">
             </button>
             <div class="home-backend-title">ASIQPAI Backend v1.0</div>
-            <div id="crown-effects" aria-hidden="true"></div>
         </div>
 
         <div class="artist-card" id="submissionCard" aria-live="polite" data-paid-action hidden>
@@ -7092,7 +7092,8 @@ if(crown){
     const fxLayer = document.getElementById("crown-effects");
     const fxColors = ["#ffd700","#ffa500","#ff8c00","#00e5ff","#c78aff","#60ffc2","#ff6487"];
     function crownBurst(){
-        if(!fxLayer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if(!fxLayer) return;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const rect = crown.getBoundingClientRect();
         const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
         const roll = Math.random();
@@ -7111,7 +7112,12 @@ if(crown){
             el.style.setProperty("--dy",(Math.sin(angle)*distance-28)+"px");
             el.style.setProperty("--rot",(Math.random()*70-35)+"deg");
             el.style.setProperty("--life",life+"ms");
+            if(reducedMotion){
+                el.style.left = (x + Math.cos(angle)*distance*.75) + "px";
+                el.style.top = (y + Math.sin(angle)*distance*.75-28) + "px";
+            }
             el.addEventListener("animationend",()=>el.remove(),{once:true});
+            window.setTimeout(()=>el.remove(),life+150);
             fragment.appendChild(el);
         }
         while(fxLayer.childElementCount > 70) fxLayer.firstElementChild.remove();
@@ -7122,6 +7128,7 @@ if(crown){
         fxLayer.appendChild(fragment);
     }
     crown.addEventListener("pointerdown", () => {
+        crownBurst();
         crown.classList.add("crown-down");
 
         try{
@@ -7135,9 +7142,9 @@ if(crown){
         });
     });
 
-    crown.addEventListener("click", () => {
+    crown.addEventListener("click", (event) => {
         crown.classList.remove("crown-down");
-        crownBurst();
+        if(event.detail === 0) crownBurst();
 
         if(crown._tapAnimation){
             crown._tapAnimation.cancel();
