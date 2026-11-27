@@ -7089,46 +7089,40 @@ if(MONETIZATION_ENABLED){
 
 // Корона работает как интерактивная кнопка: нажатие, вибрация и отдача.
 if(crown){
-    const fxLayer = document.getElementById("crown-effects");
-    const fxColors = ["#ffd700","#ffa500","#ff8c00","#00e5ff","#c78aff","#60ffc2","#ff6487"];
+    let lastBurst = -Infinity;
     function crownBurst(){
-        if(!fxLayer) return;
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const rect = crown.getBoundingClientRect();
-        const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
-        const roll = Math.random();
-        const reward = roll < .65 ? 1 : roll < .85 ? 2 : roll < .95 ? 3 : roll < .99 ? 5 : 10;
-        const accent = reward <= 2 ? "#ffd700" : reward === 3 ? "#ffa500" : reward === 5 ? "#ff8c00" : "#00e5ff";
-        const fragment = document.createDocumentFragment();
-        function emit(kind, value, color, size, distance, angle, life){
-            const el = document.createElement("span");
-            el.className = "crown-fx " + kind;
-            el.textContent = value;
-            el.style.left = x + "px";
-            el.style.top = y + "px";
-            el.style.setProperty("--color",color);
-            el.style.setProperty("--size",size+"px");
-            el.style.setProperty("--dx",Math.cos(angle)*distance+"px");
-            el.style.setProperty("--dy",(Math.sin(angle)*distance-28)+"px");
-            el.style.setProperty("--rot",(Math.random()*70-35)+"deg");
-            el.style.setProperty("--life",life+"ms");
-            if(reducedMotion){
-                el.style.left = (x + Math.cos(angle)*distance*.75) + "px";
-                el.style.top = (y + Math.sin(angle)*distance*.75-28) + "px";
+        const now = Date.now();
+        if(now-lastBurst<45) return;
+        lastBurst=now;
+        const rect=crown.getBoundingClientRect();
+        const x=rect.left+rect.width/2, y=rect.top+rect.height/2;
+        const palette=["#FFD700","#FFA500","#00E5FF","#C678FF","#50FFAE","#FF557D"];
+        const old=document.querySelectorAll(".crown-live-fx");
+        for(let i=0;i<Math.max(0,old.length-60);i++) old[i].remove();
+        const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function emit(value,color,size,angle,distance){
+            const el=document.createElement("div");
+            el.className="crown-live-fx";
+            el.setAttribute("aria-hidden","true");
+            el.textContent=value;
+            const dx=Math.cos(angle)*distance,dy=Math.sin(angle)*distance-25;
+            Object.assign(el.style,{position:"fixed",left:(x+dx*.35)+"px",top:(y+dy*.35)+"px",zIndex:"2147483647",pointerEvents:"none",color, fontSize:size+"px",fontWeight:"900",lineHeight:"1",opacity:"1",display:"block",visibility:"visible",textShadow:"0 0 10px "+color,transform:"translate(-50%,-50%)"});
+            document.body.appendChild(el);
+            if(!reduced && typeof el.animate==="function"){
+                try{el.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(calc(-50% + "+dx*.65+"px),calc(-50% + "+dy*.65+"px)) scale(.75)",opacity:0}],{duration:900,easing:"ease-out",fill:"forwards"});}catch{}
             }
-            el.addEventListener("animationend",()=>el.remove(),{once:true});
-            window.setTimeout(()=>el.remove(),life+150);
-            fragment.appendChild(el);
+            window.setTimeout(()=>el.remove(),950);
         }
-        while(fxLayer.childElementCount > 70) fxLayer.firstElementChild.remove();
-        for(let i=0;i<12;i++) emit("spark","",i%3===0?accent:fxColors[Math.floor(Math.random()*fxColors.length)],3+Math.random()*7,55+Math.random()*105,Math.random()*Math.PI*2,450+Math.random()*350);
-        emit("number","+"+reward,accent,24,85+Math.random()*35,-Math.PI*(.2+Math.random()*.6),850);
-        const gifts = ["🎁","💎","⭐","✨"];
-        emit("gift",reward===10?"💎":reward===5?"🎁":gifts[Math.floor(Math.random()*gifts.length)],accent,26,80+Math.random()*50,Math.random()*Math.PI*2,950);
-        fxLayer.appendChild(fragment);
+        const roll=Math.random(), reward=roll<.65?1:roll<.85?2:roll<.95?3:roll<.99?5:10;
+        const color=reward<=2?palette[0]:reward===3?palette[1]:reward===5?"#FF8C00":palette[2];
+        for(let i=0;i<10;i++)emit(i%2?"✦":"✧",palette[i%palette.length],10+Math.random()*9,Math.random()*Math.PI*2,90+Math.random()*90);
+        emit("+"+reward,color,29,-Math.PI*.5,145);
+        emit(["🎁","💎","⭐"][Math.floor(Math.random()*3)],color,30,Math.random()<.5?-.35:-2.8,145);
     }
+    // Touch fallback for Telegram's iOS WebView; suppress duplicate synthetic clicks.
+    let lastTouchBurst=0;
+    crown.addEventListener("touchend",()=>{lastTouchBurst=Date.now();crownBurst();},{passive:true});
     crown.addEventListener("pointerdown", () => {
-        crownBurst();
         crown.classList.add("crown-down");
 
         try{
@@ -7144,7 +7138,7 @@ if(crown){
 
     crown.addEventListener("click", (event) => {
         crown.classList.remove("crown-down");
-        if(event.detail === 0) crownBurst();
+        if(Date.now()-lastTouchBurst>500) crownBurst();
 
         if(crown._tapAnimation){
             crown._tapAnimation.cancel();
