@@ -4560,17 +4560,12 @@ body .track-item-buy{
 #page-home #crown{display:grid;place-items:center;border:0;padding:0;margin:0;background:none;appearance:none;-webkit-appearance:none;touch-action:manipulation;cursor:pointer;position:relative;z-index:1;line-height:0}
 #page-home #crown img{pointer-events:none;user-select:none;-webkit-user-drag:none}
 #page-home #crown:focus-visible{outline:2px solid #f4d875;outline-offset:8px;border-radius:16px}
-#crown-effects{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:19000}
-.crown-fx{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font:900 var(--size,22px)/1 system-ui,sans-serif;color:var(--color,#ffd700);text-shadow:0 0 8px currentColor,0 2px 5px #000;will-change:transform,opacity;animation:crown-fx-flight var(--life,850ms) cubic-bezier(.16,.65,.28,1) forwards}
-.crown-fx.spark{width:var(--size);height:var(--size);background:linear-gradient(135deg,#fff 5%,var(--color) 55%,transparent);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 4px var(--color));}
-.crown-fx.gift{text-shadow:none;filter:drop-shadow(0 2px 4px #000) drop-shadow(0 0 5px var(--color))}
-@keyframes crown-fx-flight{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}12%{opacity:1}45%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(.65)}}
-@media(prefers-reduced-motion:reduce){.crown-fx{animation:none!important;opacity:1;transform:translate(-50%,-50%)}}
+#crown-effects{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important;z-index:2147483647!important;background:transparent!important}
 </style>
 </head>
 <body>
 <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
-<div id="crown-effects" aria-hidden="true"></div>
+<canvas id="crown-effects" aria-hidden="true"></canvas>
 
 <main class="app-shell">
     <section class="app-page" id="page-home" data-page="home">
@@ -7089,39 +7084,6 @@ if(MONETIZATION_ENABLED){
 
 // Корона работает как интерактивная кнопка: нажатие, вибрация и отдача.
 if(crown){
-    let lastBurst = -Infinity;
-    function crownBurst(){
-        const now = Date.now();
-        if(now-lastBurst<45) return;
-        lastBurst=now;
-        const rect=crown.getBoundingClientRect();
-        const x=rect.left+rect.width/2, y=rect.top+rect.height/2;
-        const palette=["#FFD700","#FFA500","#00E5FF","#C678FF","#50FFAE","#FF557D"];
-        const old=document.querySelectorAll(".crown-live-fx");
-        for(let i=0;i<Math.max(0,old.length-60);i++) old[i].remove();
-        const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        function emit(value,color,size,angle,distance){
-            const el=document.createElement("div");
-            el.className="crown-live-fx";
-            el.setAttribute("aria-hidden","true");
-            el.textContent=value;
-            const dx=Math.cos(angle)*distance,dy=Math.sin(angle)*distance-25;
-            Object.assign(el.style,{position:"fixed",left:(x+dx*.35)+"px",top:(y+dy*.35)+"px",zIndex:"2147483647",pointerEvents:"none",color, fontSize:size+"px",fontWeight:"900",lineHeight:"1",opacity:"1",display:"block",visibility:"visible",textShadow:"0 0 10px "+color,transform:"translate(-50%,-50%)"});
-            document.body.appendChild(el);
-            if(!reduced && typeof el.animate==="function"){
-                try{el.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(calc(-50% + "+dx*.65+"px),calc(-50% + "+dy*.65+"px)) scale(.75)",opacity:0}],{duration:900,easing:"ease-out",fill:"forwards"});}catch{}
-            }
-            window.setTimeout(()=>el.remove(),950);
-        }
-        const roll=Math.random(), reward=roll<.65?1:roll<.85?2:roll<.95?3:roll<.99?5:10;
-        const color=reward<=2?palette[0]:reward===3?palette[1]:reward===5?"#FF8C00":palette[2];
-        for(let i=0;i<10;i++)emit(i%2?"✦":"✧",palette[i%palette.length],10+Math.random()*9,Math.random()*Math.PI*2,90+Math.random()*90);
-        emit("+"+reward,color,29,-Math.PI*.5,145);
-        emit(["🎁","💎","⭐"][Math.floor(Math.random()*3)],color,30,Math.random()<.5?-.35:-2.8,145);
-    }
-    // Touch fallback for Telegram's iOS WebView; suppress duplicate synthetic clicks.
-    let lastTouchBurst=0;
-    crown.addEventListener("touchend",()=>{lastTouchBurst=Date.now();crownBurst();},{passive:true});
     crown.addEventListener("pointerdown", () => {
         crown.classList.add("crown-down");
 
@@ -7138,7 +7100,6 @@ if(crown){
 
     crown.addEventListener("click", (event) => {
         crown.classList.remove("crown-down");
-        if(Date.now()-lastTouchBurst>500) crownBurst();
 
         if(crown._tapAnimation){
             crown._tapAnimation.cancel();
@@ -7300,5 +7261,69 @@ import { mountStudio } from "./studio/studio.js";
 mountStudio({ apiUrl: API_URL });
 </script>
 
+<script id="crown-canvas-fx-v3">
+(function(){
+    "use strict";
+    var crown=document.getElementById("crown"), canvas=document.getElementById("crown-effects");
+    if(!crown || !canvas) return;
+    var ctx=canvas.getContext("2d");
+    if(!ctx) return;
+    var particles=[], raf=0, lastTap=-1000, width=0,height=0;
+    var colors=["#FFD700","#FFA500","#00E5FF","#C678FF","#50FFAE","#FF557D"];
+    function resize(){
+        var r=canvas.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2);
+        if(width!==r.width || height!==r.height || canvas.width!==Math.round(r.width*d)){
+            width=r.width;height=r.height;
+            canvas.width=Math.max(1,Math.round(width*d));canvas.height=Math.max(1,Math.round(height*d));
+            ctx.setTransform(d,0,0,d,0,0);
+        }
+    }
+    function paint(now){
+        ctx.clearRect(0,0,width,height);
+        particles=particles.filter(function(p){return now-p.start<p.life;});
+        particles.forEach(function(p){
+            var t=Math.max(0,(now-p.start)/p.life), e=1-Math.pow(1-t,2);
+            ctx.save();ctx.globalAlpha=t<.65?1:(1-t)/.35;
+            ctx.translate(p.x+p.dx*e,p.y+p.dy*e);
+            ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=p.kind==="spark"?7:12;
+            if(p.kind==="spark"){
+                var z=p.size*(1-.5*t);
+                ctx.beginPath();ctx.moveTo(0,-z*1.8);ctx.lineTo(z*.45,-z*.35);ctx.lineTo(z,0);ctx.lineTo(z*.45,z*.35);ctx.lineTo(0,z*1.8);ctx.lineTo(-z*.45,z*.35);ctx.lineTo(-z,0);ctx.lineTo(-z*.45,-z*.35);ctx.closePath();ctx.fill();
+            }else{
+                ctx.font="900 "+p.size+"px system-ui, Apple Color Emoji, sans-serif";
+                ctx.textAlign="center";ctx.textBaseline="middle";
+                ctx.fillText(p.value,0,0);
+            }
+            ctx.restore();
+        });
+        raf=particles.length?requestAnimationFrame(paint):0;
+    }
+    function burst(){
+        var now=performance.now();
+        if(now-lastTap<55) return;
+        lastTap=now;resize();
+        var rect=crown.getBoundingClientRect(), layer=canvas.getBoundingClientRect();
+        var x=rect.left+rect.width/2-layer.left,y=rect.top+rect.height/2-layer.top;
+        var n=Math.random(), reward=n<.65?1:n<.85?2:n<.95?3:n<.99?5:10;
+        var accent=reward<=2?colors[0]:reward===3?colors[1]:reward===5?"#FF8C00":colors[2];
+        function add(kind,value,color,size,angle,dist,life){
+            var dx=Math.cos(angle)*dist,dy=Math.sin(angle)*dist;
+            particles.push({kind:kind,value:value,color:color,size:size,x:x+dx*.35,y:y+dy*.35,dx:dx*.8,dy:dy*.8-25,start:now,life:life});
+        }
+        for(var i=0;i<14;i++)add("spark","",colors[i%colors.length],2+Math.random()*4,Math.random()*Math.PI*2,80+Math.random()*100,600+Math.random()*350);
+        add("text","+"+reward,accent,30,-Math.PI*.5,145,1150);
+        add("gift",["🎁","💎","⭐"][Math.floor(Math.random()*3)],accent,32,Math.random()<.5?-.35:-2.8,135,1200);
+        if(particles.length>100)particles.splice(0,particles.length-100);
+        if(!raf)raf=requestAnimationFrame(paint);
+    }
+    var lastDirect=-1000;
+    function direct(){lastDirect=performance.now();burst();}
+    if(window.PointerEvent)crown.addEventListener("pointerdown",direct,true);
+    else crown.addEventListener("touchstart",direct,{passive:true});
+    crown.addEventListener("click",function(){if(performance.now()-lastDirect>500)burst();},true);
+    window.addEventListener("resize",resize);
+    resize();
+})();
+</script>
 </body>
 </html>
