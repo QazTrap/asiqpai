@@ -7284,8 +7284,18 @@ mountStudio({ apiUrl: API_URL });
         particles.forEach(function(p){
             var t=Math.max(0,(now-p.start)/p.life), e=1-Math.pow(1-t,2);
             ctx.save();ctx.globalAlpha=t<.65?1:(1-t)/.35;
-            ctx.translate(p.x+p.dx*e,p.y+p.dy*e);
-            ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=p.kind==="spark"?7:12;
+            var wave=Math.sin(t*Math.PI)*p.bend;
+            var px=p.x+p.dx*e+wave, py=p.y+p.dy*e+Math.sin(t*Math.PI*2)*p.wobble+t*t*p.gravity;
+            ctx.translate(px,py);
+            ctx.rotate(p.spin*(t-.15));
+            var scale=p.kind==="spark"?1:(.78+.32*Math.sin(Math.min(1,t*2.2)*Math.PI/2)-.22*t);
+            ctx.scale(scale,scale);
+            ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=p.kind==="spark"?5+4*Math.pow(Math.sin(t*12+p.phase),2):12;
+            if(p.kind==="spark"){
+                ctx.strokeStyle=p.color;ctx.lineWidth=1;ctx.globalAlpha*=.45;
+                ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-p.dx*.045,-p.dy*.045);ctx.stroke();
+                ctx.globalAlpha=t<.65?1:(1-t)/.35;
+            }
             if(p.kind==="spark"){
                 var z=p.size*(1-.5*t);
                 ctx.beginPath();ctx.moveTo(0,-z*1.8);ctx.lineTo(z*.45,-z*.35);ctx.lineTo(z,0);ctx.lineTo(z*.45,z*.35);ctx.lineTo(0,z*1.8);ctx.lineTo(-z*.45,z*.35);ctx.lineTo(-z,0);ctx.lineTo(-z*.45,-z*.35);ctx.closePath();ctx.fill();
@@ -7308,11 +7318,16 @@ mountStudio({ apiUrl: API_URL });
         var accent=reward<=2?colors[0]:reward===3?colors[1]:reward===5?"#FF8C00":colors[2];
         function add(kind,value,color,size,angle,dist,life){
             var dx=Math.cos(angle)*dist,dy=Math.sin(angle)*dist;
-            particles.push({kind:kind,value:value,color:color,size:size,x:x+dx*.35,y:y+dy*.35,dx:dx*.8,dy:dy*.8-25,start:now,life:life});
+            var margin=kind==="spark"?12:28;
+            var sx=Math.max(margin,Math.min(width-margin,x+dx*.28+(Math.random()-.5)*50));
+            var sy=Math.max(margin,Math.min(height-margin,y+dy*.28+(Math.random()-.5)*38));
+            var tx=Math.max(margin,Math.min(width-margin,sx+dx*.85));
+            var ty=Math.max(margin,Math.min(height-margin,sy+dy*.85-15));
+            particles.push({kind:kind,value:value,color:color,size:size,x:sx,y:sy,dx:tx-sx,dy:ty-sy,start:now,life:life,bend:(Math.random()-.5)*48,wobble:(Math.random()-.5)*22,gravity:kind==="gift"?18+Math.random()*20:8,spin:(Math.random()-.5)*(kind==="gift"?1.7:kind==="spark"?3:.38),phase:Math.random()*6.28});
         }
-        for(var i=0;i<14;i++)add("spark","",colors[i%colors.length],2+Math.random()*4,Math.random()*Math.PI*2,80+Math.random()*100,600+Math.random()*350);
-        add("text","+"+reward,accent,30,-Math.PI*.5,145,1150);
-        add("gift",["🎁","💎","⭐"][Math.floor(Math.random()*3)],accent,32,Math.random()<.5?-.35:-2.8,135,1200);
+        for(var i=0;i<14;i++)add("spark","",Math.random()<.45?colors[0]:colors[Math.floor(Math.random()*colors.length)],2+Math.random()*4,Math.random()*Math.PI*2,65+Math.random()*125,520+Math.random()*650);
+        add("text","+"+reward,accent,25+Math.random()*9,-Math.PI*(.10+Math.random()*.80),75+Math.random()*105,850+Math.random()*500);
+        add("gift",["🎁","💎","⭐"][Math.floor(Math.random()*3)],accent,25+Math.random()*10,Math.random()*Math.PI*2,75+Math.random()*95,950+Math.random()*500);
         if(particles.length>100)particles.splice(0,particles.length-100);
         if(!raf)raf=requestAnimationFrame(paint);
     }
