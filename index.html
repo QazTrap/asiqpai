@@ -2104,9 +2104,9 @@ body{
 }
 
 #crown.crown-down{
-   transform:scale(.90) translateY(3px) !important;
-    filter: brightness(1.12) drop-shadow(0 0 10px rgba(255,215,0,.45)) !important;
-    transition:transform .08s ease-out, filter .08s ease-out !important;
+    transform:scale(.975)!important;
+    filter:brightness(1.05)!important;
+    transition:transform 75ms ease-out,filter 75ms ease-out!important;
 }
 
 /* Gold Points полностью отключены */
@@ -4558,6 +4558,8 @@ body .track-item-buy{
 
 <style id="crown-gift-effects">
 #page-home #crown{display:grid;place-items:center;border:0;padding:0;margin:0;background:none;appearance:none;-webkit-appearance:none;touch-action:manipulation;cursor:pointer;position:relative;z-index:1;line-height:0}
+#page-home #crown{transform:scale(1);transition:transform 150ms cubic-bezier(.2,.65,.35,1),filter 150ms ease-out;transform-origin:center}
+#page-home #crown.crown-down{transform:scale(.975)!important;transition:transform 75ms ease-out,filter 75ms ease-out!important}
 #page-home #crown img{pointer-events:none;user-select:none;-webkit-user-drag:none}
 #page-home #crown:focus-visible{outline:2px solid #f4d875;outline-offset:8px;border-radius:16px}
 #crown-effects{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important;z-index:2147483647!important;background:transparent!important}
@@ -7084,41 +7086,27 @@ if(MONETIZATION_ENABLED){
 
 // Корона работает как интерактивная кнопка: нажатие, вибрация и отдача.
 if(crown){
-    crown.addEventListener("pointerdown", () => {
+    function pressCrown(){
         crown.classList.add("crown-down");
-
-        try{
-            window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("medium");
-        }catch{}
-    });
-
-    ["pointerup", "pointercancel", "pointerleave"].forEach(eventName => {
-        crown.addEventListener(eventName, () => {
-            crown.classList.remove("crown-down");
-        });
-    });
-
-    crown.addEventListener("click", (event) => {
-        crown.classList.remove("crown-down");
-
-        if(crown._tapAnimation){
-            crown._tapAnimation.cancel();
-        }
-
-        crown._tapAnimation = crown.animate([
-            { transform:"scale(.90) translateY(3px)" },
-            { transform:"scale(1.06) translateY(-3px)", offset:.45 },
-            { transform:"scale(.94) translateY(1px)", offset:.72 },
-            { transform:"scale(1) translateY(0)" }
-        ], {
-            duration:180,
-            easing:"cubic-bezier(.22,1.35,.36,1)"
-        });
-
         try{
             window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light");
         }catch{}
+    }
+    function releaseCrown(){
+        crown.classList.remove("crown-down");
+    }
+    if(window.PointerEvent){
+        crown.addEventListener("pointerdown",pressCrown);
+        ["pointerup","pointercancel","pointerleave"].forEach(name=>crown.addEventListener(name,releaseCrown));
+    }else{
+        crown.addEventListener("touchstart",pressCrown,{passive:true});
+        ["touchend","touchcancel"].forEach(name=>crown.addEventListener(name,releaseCrown));
+    }
+    crown.addEventListener("keydown",event=>{
+        if((event.key===" "||event.key==="Enter")&&!event.repeat)pressCrown();
     });
+    crown.addEventListener("keyup",releaseCrown);
+    crown.addEventListener("blur",releaseCrown);
 }
 
 </script>
