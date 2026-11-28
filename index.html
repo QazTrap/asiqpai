@@ -180,10 +180,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if(window.Telegram?.WebApp){
-        try{
-            Telegram.WebApp.ready();
-            Telegram.WebApp.expand();
-        }catch{}
+        const webApp = window.Telegram.WebApp;
+        // Match the native Telegram bottom bar to the existing ASIQPAI page background.
+        // Keep older clients working and do not change the layout or native gestures.
+        const syncNativeBackground = () => {
+            const color = "#070705";
+            try{
+                if(webApp.isVersionAtLeast?.("6.1")) webApp.setBackgroundColor?.(color);
+            }catch{}
+            try{
+                if(webApp.isVersionAtLeast?.("7.10")) webApp.setBottomBarColor?.(color);
+            }catch{}
+        };
+        syncNativeBackground();
+        try{ webApp.onEvent?.("themeChanged", syncNativeBackground); }catch{}
+        try{ webApp.ready(); }catch{}
+        try{ webApp.expand(); }catch{}
     }
 });
 </script>
