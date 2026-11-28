@@ -184,7 +184,8 @@ document.addEventListener("DOMContentLoaded", () => {
         // Match the native Telegram bottom bar to the existing ASIQPAI page background.
         // Keep older clients working and do not change the layout or native gestures.
         const syncNativeBackground = () => {
-            const color = "#070705";
+            const color = "#FFFFFF";
+            try{ if(webApp.isVersionAtLeast?.("6.9")) webApp.setHeaderColor?.(color); else webApp.setHeaderColor?.("bg_color"); }catch{}
             try{
                 if(webApp.isVersionAtLeast?.("6.1")) webApp.setBackgroundColor?.(color);
             }catch{}
@@ -4749,6 +4750,47 @@ body{
 }
 </style>
 
+<style id="asiqpai-light-theme-v1">
+:root{color-scheme:light;--asiq-bg:#fff;--asiq-surface:#fff;--asiq-surface-2:#f5f5f7;--asiq-text:#171717;--asiq-muted:#666;--asiq-gold:#987421;--asiq-gold-bright:#987421;--asiq-gold-soft:#806522;--asiq-line:#e8e8eb;--asiq-line-strong:#d5c69f;--asiq-shadow:none;--asiq-nav-offset:max(0px,var(--asiq-bottom-inset))}
+html,body{background:#fff!important;color:#171717!important}
+body::before{display:none!important}
+#page-music.active{justify-content:flex-start;padding-top:clamp(8px,3vh,28px)!important}
+#page-music .player,#page-music .track-info,#page-music .progress-container,#page-music .controls{background:transparent!important;border:0!important;box-shadow:none!important}
+#page-music .player{padding:12px!important;width:min(100%,380px)!important}
+#page-music .player::before,#page-music .player::after,#page-music .cover-shade,#page-music .cover-badge{display:none!important}
+#page-music .player-cover-wrap{border:0!important;border-radius:16px!important;box-shadow:0 8px 24px #00000012!important}
+#page-music #trackName{color:#171717!important}
+#page-music #trackMeta,#page-music #currentTime,#page-music #duration{color:#666!important}
+#page-music #prevButton,#page-music #nextButton,#page-music #playModeButton{color:#171717!important}
+#page-music #playButton{background:transparent!important;color:#171717!important;border:0!important;box-shadow:none!important}
+#page-music .like-button{color:#987421!important}
+#page-music #progress::-webkit-slider-runnable-track{background:#dedee3!important}
+#page-music #progress::-moz-range-track{background:#dedee3!important}
+#page-music #progress::-webkit-slider-thumb{background:#987421!important}
+#page-music #progress::-moz-range-thumb{background:#987421!important}
+.app-bottom-nav{background:#fff!important;border:0!important;border-top:1px solid #ededf0!important;border-radius:0!important;box-shadow:none!important;width:100%!important;max-width:none!important}
+.app-bottom-nav::before{display:none!important}
+.nav-tab,.nav-tab i{color:#666!important}
+.nav-tab.active,.nav-tab.active i{color:#987421!important;background:transparent!important}
+#page-library .catalog-tabs{background:#f5f5f7!important}
+#page-library .catalog-tab{color:#555!important}
+#page-library .catalog-tab.active{background:#fff!important;color:#987421!important}
+#page-library .track-item,#page-library .track-item.instrumental-item{background:#fff!important;border-color:#ededf0!important;box-shadow:none!important}
+#page-library .track-item.active{background:#faf6eb!important;border-color:#e5d8b5!important}
+#page-library .track-item-name{color:#171717!important}
+#page-library .track-item-meta{color:#666!important}
+#page-wallet .asiq-wallet-card,#page-wallet .asiq-swap-button,#page-wallet .withdraw-card,#page-wallet .daily-reward-card{background:#f5f5f7!important;color:#171717!important;border-color:#e8e8eb!important;box-shadow:none!important}
+#page-wallet .asiq-bank-card::before,#page-wallet .asiq-bank-card::after{opacity:.12!important}
+#page-wallet .asiq-balance-value,#page-wallet .asiq-wallet-status,#page-wallet .asiq-wallet-address,#page-wallet .asiq-bank-balance-label,#page-wallet .asiq-bank-holder-label,#page-wallet .asiq-bank-brand-copy{color:#171717!important}
+#page-community .community-video-overlay{background:rgba(255,255,255,.92)!important}
+#page-community .community-card{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+#page-community .community-card .button{background:#fff!important;color:#171717!important;border-color:#e8e8eb!important;box-shadow:none!important}
+#page-community .community-card .button i{color:#987421!important}
+.home-backend-title,.page-heading{color:#171717!important}
+.artist-card,.submission-modal-panel,.app-toast,.studio-card{background:#f5f5f7!important;color:#171717!important;border-color:#e8e8eb!important;box-shadow:none!important}
+#page-studio .studio{color:#171717!important;background:#fff!important}
+#page-studio .muted{color:#666!important}
+</style>
 </head>
 <body>
 <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
