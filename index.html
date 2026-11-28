@@ -4564,6 +4564,176 @@ body .track-item-buy{
 #page-home #crown:focus-visible{outline:2px solid #f4d875;outline-offset:8px;border-radius:16px}
 #crown-effects{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important;z-index:2147483647!important;background:transparent!important}
 </style>
+
+<style id="asiqpai-mobile-layout-v2">
+/* Compact, safe-area-aware app layout. Existing playback and wallet logic are unchanged. */
+:root{
+    --nav-height:64px;
+    --asiq-bottom-inset:max(0px,env(safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px));
+    --asiq-nav-offset:max(12px,var(--asiq-bottom-inset));
+    --asiq-side-gap:clamp(10px,3vw,16px);
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+    padding-top:10px!important;
+    padding-bottom:calc(var(--nav-height) + var(--asiq-nav-offset) + 16px)!important;
+}
+.app-shell{min-height:0!important}
+.app-page{min-width:0;padding-bottom:8px}
+.app-bottom-nav{
+    bottom:var(--asiq-nav-offset)!important;
+    width:min(calc(100% - 24px),412px)!important;
+    height:var(--nav-height)!important;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:2px!important;
+    padding:4px!important;
+    border-radius:19px!important;
+    border-color:rgba(214,180,76,.13)!important;
+    background:rgba(14,14,14,.96)!important;
+    box-shadow:0 5px 22px rgba(0,0,0,.36)!important;
+}
+.nav-tab{
+    min-width:0!important;
+    min-height:0!important;
+    height:100%!important;
+    padding:4px 1px!important;
+    gap:4px!important;
+    border-radius:13px!important;
+    font-size:10px!important;
+    color:#99958b!important;
+    letter-spacing:0!important;
+}
+.nav-tab span{font-size:clamp(8px,2.4vw,10px)!important;white-space:nowrap}
+.nav-tab i{font-size:19px!important;color:inherit!important}
+.nav-tab.active{box-shadow:none!important;background:rgba(214,180,76,.10)!important;color:var(--asiq-gold-bright)!important}
+.nav-tab.active i{text-shadow:none!important}
+#toastContainer{bottom:calc(var(--nav-height) + var(--asiq-nav-offset) + 12px)!important}
+
+/* Library: the hidden purchase control must never reserve a grid column. */
+#page-library .page-subheading{
+    max-width:none!important;
+    margin:4px 2px 14px!important;
+    font-size:23px!important;
+    line-height:1.25!important;
+    font-weight:750!important;
+    color:var(--asiq-text)!important;
+    text-align:left;
+}
+#page-library .catalog-tabs,#page-library .track-catalog{width:100%!important;max-width:none!important}
+#page-library .catalog-tabs{
+    margin-bottom:14px!important;
+    gap:4px!important;
+    padding:3px!important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    border-radius:13px!important;
+    background:#141414!important;
+    border:0!important;
+}
+#page-library .catalog-tab{
+    min-height:44px!important;
+    padding:4px 5px!important;
+    gap:5px!important;
+    font-size:12px!important;
+    border-radius:10px!important;
+    color:#a39f96!important;
+}
+#page-library .catalog-tab.active{color:var(--asiq-gold-bright)!important}
+#page-library .catalog-tab small{min-width:0;padding:2px 4px;font-size:10px}
+#page-library .track-catalog{
+    gap:4px!important;
+    margin-bottom:0!important;
+    content-visibility:visible;
+}
+#page-library .track-catalog-title{
+    font-size:12px;
+    letter-spacing:1px;
+    margin:4px 4px 7px;
+}
+#page-library .track-item,#page-library .track-item.instrumental-item{
+    grid-template-columns:46px minmax(0,1fr) 44px!important;
+    min-height:60px!important;
+    gap:10px!important;
+    padding:7px 8px!important;
+    border:1px solid transparent!important;
+    border-radius:12px!important;
+    background:#101010!important;
+    box-shadow:none!important;
+}
+#page-library .track-item.active{
+    border-color:rgba(214,180,76,.25)!important;
+    background:rgba(214,180,76,.085)!important;
+}
+#page-library .track-item-cover{width:46px!important;height:46px!important;border-radius:8px!important;box-shadow:none!important}
+#page-library .track-item-copy{gap:3px!important;min-width:0}
+#page-library .track-item-name{font-size:14px!important;font-weight:700!important;line-height:1.25}
+#page-library .track-item-meta{font-size:11px!important;font-weight:500!important;letter-spacing:0!important;color:#a09c93!important;line-height:1.25}
+#page-library .track-item-play{width:44px!important;height:44px!important;justify-self:end}
+#page-library .track-item-icon{font-size:16px!important}
+#page-library .track-item-buy{grid-column:1/-1!important;width:100%!important}
+
+/* Community: one surface, compact list, no nested golden frames. */
+#page-community{
+    min-height:0!important;
+    padding:20px 12px 24px!important;
+    border-radius:18px!important;
+}
+#page-community .page-heading{
+    margin:0 auto 8px!important;
+    font-size:23px!important;
+    letter-spacing:.4px!important;
+    text-shadow:none!important;
+}
+#page-community .page-heading i{font-size:20px;margin-right:5px}
+#page-community .page-subheading{font-size:13px!important;color:#b7b2a8!important;margin-bottom:18px!important}
+#page-community .community-card{
+    width:100%!important;
+    max-width:360px!important;
+    padding:4px 12px 12px!important;
+    margin:0 auto!important;
+    border:1px solid rgba(255,255,255,.08)!important;
+    border-radius:16px!important;
+    background:rgba(15,15,15,.78)!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+}
+#page-community .community-card::after{display:none!important}
+#page-community .community-card .button{
+    justify-content:flex-start!important;
+    gap:12px!important;
+    min-height:48px!important;
+    margin:0!important;
+    padding:4px 8px!important;
+    font-size:14px!important;
+    font-weight:600!important;
+    color:#f4f2eb!important;
+    border:0!important;
+    border-bottom:1px solid rgba(255,255,255,.07)!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+}
+#page-community .community-card .button i{width:22px;font-size:18px!important}
+#page-community .community-card .button::after{
+    content:"";width:7px;height:7px;margin-left:auto;flex:none;
+    border-top:1.5px solid #888;border-right:1.5px solid #888;transform:rotate(45deg);
+}
+#page-community .web3-footer{margin:14px 0 0!important;font-size:10px;letter-spacing:2px}
+#page-community .web3-domain{margin:0!important}
+@media(max-width:345px){
+    #page-library .catalog-tab{font-size:11px!important;gap:3px!important}
+    #page-library .track-item,#page-library .track-item.instrumental-item{gap:7px!important}
+    #page-community .community-card .button{font-size:13px!important}
+}
+@media(orientation:landscape) and (max-height:560px){
+    :root{--nav-height:54px}
+    .nav-tab{gap:2px!important}
+    .nav-tab i{font-size:16px!important}
+}
+</style>
+
 </head>
 <body>
 <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
@@ -4760,7 +4930,7 @@ body .track-item-buy{
         </video>
         <div class="community-video-overlay" aria-hidden="true"></div>
 
-        <h2 class="page-heading">🌐 COMMUNITY</h2>
+        <h2 class="page-heading"><i class="fa-solid fa-globe" aria-hidden="true"></i> COMMUNITY</h2>
         <p class="page-subheading">Официальные страницы и сообщество ASIQPAI</p>
         <div class="community-card">
             <a class="button" href="https://asiqpai.site" target="_blank">
@@ -4772,7 +4942,7 @@ body .track-item-buy{
             <a class="button" href="https://www.tiktok.com/@asiqpai"><i class="fa-brands fa-tiktok"></i> TikTok Community</a>
             <a class="button" href="https://www.instagram.com/asiqpai"><i class="fa-brands fa-instagram"></i> Instagram Community</a>
             <div class="web3-footer">Web3</div>
-            <p class="web3-domain">
+            <p class="web3-domain"></p>
         </div>
     </section>
     <section class="app-page" id="page-studio" data-page="studio">
@@ -6894,7 +7064,7 @@ function createCatalogTrackButton(track, index){
 
     const meta = document.createElement("span");
     meta.className = "track-item-meta";
-    meta.textContent = `${track.artist} • ${track.meta}`;
+    meta.textContent = isInstrumental ? `${track.artist} • Instrumental` : `${track.artist} • ${track.meta}`;
 
     copy.append(name, meta);
 
@@ -7115,7 +7285,7 @@ if(crown){
 (function(){
     const pages = Array.from(document.querySelectorAll('.app-page'));
     const tabs = Array.from(document.querySelectorAll('.nav-tab'));
-    const alwaysLockedPages = new Set(['music', 'community']);
+    const alwaysLockedPages = new Set(['music']);
     let scrollModeFrame = 0;
 
     const communityVideo = document.getElementById('communityBackgroundVideo');
@@ -7133,7 +7303,10 @@ if(crown){
             const viewportWidth = window.visualViewport?.width || window.innerWidth;
             const viewportHeight = window.visualViewport?.height || window.innerHeight;
             const isShortOrLandscape = viewportHeight < 590 || viewportWidth > viewportHeight;
-            const shouldLock = alwaysLockedPages.has(pageName) && !isShortOrLandscape;
+            const reservedBottom = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+            const topPadding = parseFloat(getComputedStyle(document.body).paddingTop) || 0;
+            const fitsViewport = target.getBoundingClientRect().height + reservedBottom + topPadding <= viewportHeight;
+            const shouldLock = alwaysLockedPages.has(pageName) && !isShortOrLandscape && fitsViewport;
 
             document.documentElement.classList.toggle(
                 'app-scroll-locked',
