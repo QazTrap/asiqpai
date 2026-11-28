@@ -4790,6 +4790,100 @@ body::before{display:none!important}
 .artist-card,.submission-modal-panel,.app-toast,.studio-card{background:#f5f5f7!important;color:#171717!important;border-color:#e8e8eb!important;box-shadow:none!important}
 #page-studio .studio{color:#171717!important;background:#fff!important}
 #page-studio .muted{color:#666!important}
+
+/* Light theme: stable iOS tab bar, white/gold wallet and visible Community video. */
+:root{--asiq-nav-offset:max(22px,var(--asiq-bottom-inset))}
+.app-bottom-nav{
+    bottom:0!important;
+    height:calc(var(--nav-height) + var(--asiq-nav-offset))!important;
+    padding:5px max(6px,env(safe-area-inset-right,0px)) calc(var(--asiq-nav-offset) + 5px) max(6px,env(safe-area-inset-left,0px))!important;
+    gap:0!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-template-rows:minmax(0,1fr);
+    align-items:stretch;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+}
+.app-bottom-nav .nav-tab{
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0 1px!important;
+    gap:4px!important;
+    justify-content:center!important;
+    align-items:center!important;
+    transform:none!important;
+    transition:color .15s ease!important;
+    box-shadow:none!important;
+    border:0!important;
+    background:transparent!important;
+}
+.app-bottom-nav .nav-tab i{font-size:21px!important;line-height:1!important;text-shadow:none!important}
+.app-bottom-nav .nav-tab span{
+    display:block;
+    max-width:100%;
+    font-size:clamp(9px,2.65vw,11px)!important;
+    font-weight:600!important;
+    line-height:1.2!important;
+    letter-spacing:0!important;
+    white-space:nowrap;
+    text-align:center;
+}
+@media(orientation:landscape) and (max-height:560px){
+    :root{--asiq-nav-offset:max(12px,var(--asiq-bottom-inset))}
+    .app-bottom-nav .nav-tab{gap:2px!important}
+    .app-bottom-nav .nav-tab i{font-size:17px!important}
+}
+#page-wallet .asiq-wallet-card.asiq-bank-card{
+    background:radial-gradient(ellipse at 95% 100%,#f3e6bf 0%,transparent 49%),linear-gradient(135deg,#fff 0%,#fffdf8 56%,#f8f0da 100%)!important;
+    border:1px solid #d9c18a!important;
+    color:#805f19!important;
+    box-shadow:0 7px 20px rgba(106,78,24,.12),inset 0 1px 0 #fff!important;
+}
+#page-wallet .asiq-wallet-card.asiq-bank-card::before{
+    background:linear-gradient(112deg,transparent 37%,#fff 48%,transparent 58%)!important;
+    opacity:.45!important;
+}
+#page-wallet .asiq-wallet-card.asiq-bank-card::after{
+    opacity:.65!important;
+    border-color:rgba(157,116,32,.14)!important;
+    box-shadow:0 0 0 20px rgba(157,116,32,.045),0 0 0 45px rgba(157,116,32,.035)!important;
+}
+#page-wallet .asiq-bank-brand-copy strong,#page-wallet .asiq-bank-network strong{color:#88651b!important;text-shadow:none!important}
+#page-wallet .asiq-bank-brand-copy small,#page-wallet .asiq-bank-network small,
+#page-wallet .asiq-bank-balance-label,#page-wallet .asiq-bank-holder-label{color:#796b4c!important}
+#page-wallet .asiq-bank-card .asiq-balance-value{color:#89651a!important;text-shadow:none!important}
+#page-wallet .asiq-bank-card .asiq-balance-symbol{color:#89651a!important}
+#page-wallet .asiq-bank-card .asiq-wallet-status,#page-wallet .asiq-bank-card .asiq-wallet-address{color:#514735!important}
+#page-wallet .asiq-bank-contactless{color:#947022!important}
+#page-wallet .asiq-bank-card .asiq-refresh-button{background:#fffaf0!important;border-color:#dcc58e!important;color:#89651a!important;backdrop-filter:none!important}
+#page-wallet .asiq-swap-button.asiq-bank-swap{
+    background:#007fbd!important;
+    border:1px solid #007fbd!important;
+    color:#fff!important;
+    box-shadow:0 5px 14px rgba(0,111,170,.16)!important;
+}
+#page-wallet .asiq-swap-button.asiq-bank-swap::before{display:none!important}
+#page-wallet .asiq-bank-swap .asiq-swap-main-icon{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.28)!important;color:#fff!important}
+#page-wallet .asiq-bank-swap .asiq-swap-chevron,#page-wallet .asiq-bank-swap .buy-text,#page-wallet .asiq-bank-swap .sell-text,#page-wallet .asiq-bank-swap .asiq-text,#page-wallet .asiq-bank-swap .separator,#page-wallet .asiq-swap-copy small{color:#fff!important}
+#page-wallet .asiq-swap-button.asiq-bank-swap:hover{border-color:#007fbd!important;box-shadow:0 5px 14px rgba(0,111,170,.16)!important;transform:none!important}
+#page-community{background:#292929!important}
+#page-community .community-video-bg{opacity:1!important;filter:none!important}
+#page-community .community-video-overlay{
+    background:linear-gradient(180deg,rgba(0,0,0,.40) 0%,rgba(0,0,0,.13) 38%,rgba(0,0,0,.22) 100%)!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+}
+#page-community .page-heading,#page-community .page-subheading{color:#fff!important;text-shadow:0 1px 5px rgba(0,0,0,.8)}
+#page-community .community-card,#page-community .community-card .button{
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+}
+#page-community .community-card::after{display:none!important}
+#page-community .community-card .button{background:#fff!important;border-color:#e8e8eb!important;color:#171717!important;box-shadow:none!important}
+#page-community .web3-footer{color:#f7df91!important;text-shadow:0 1px 5px rgba(0,0,0,.85)}
 </style>
 </head>
 <body>
