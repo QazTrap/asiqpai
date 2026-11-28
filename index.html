@@ -4671,14 +4671,14 @@ body{
     min-height:60px!important;
     gap:10px!important;
     padding:7px 8px!important;
-    border:1px solid transparent!important;
-    border-radius:12px!important;
-    background:#101010!important;
-    box-shadow:none!important;
+    border-color:rgba(214,180,76,.105)!important;
+    border-radius:17px!important;
+    background:linear-gradient(145deg,rgba(18,18,17,.94),rgba(9,9,9,.96))!important;
+    box-shadow:0 9px 24px rgba(0,0,0,.18);
 }
 #page-library .track-item.active{
-    border-color:rgba(214,180,76,.25)!important;
-    background:rgba(214,180,76,.085)!important;
+    border-color:rgba(214,180,76,.37)!important;
+    background:linear-gradient(145deg,rgba(214,180,76,.105),rgba(13,12,9,.98))!important;
 }
 #page-library .track-item-cover{width:46px!important;height:46px!important;border-radius:8px!important;box-shadow:none!important}
 #page-library .track-item-copy{gap:3px!important;min-width:0}
@@ -4688,61 +4688,47 @@ body{
 #page-library .track-item-icon{font-size:16px!important}
 #page-library .track-item-buy{grid-column:1/-1!important;width:100%!important}
 
-/* Community: one surface, compact list, no nested golden frames. */
+/* Preserve the original Community design, adjusting only the available height. */
 #page-community{
-    min-height:0!important;
-    padding:20px 12px 24px!important;
-    border-radius:18px!important;
+    min-height:max(0px,calc(var(--asiq-viewport-height,100dvh) - var(--nav-height) - var(--asiq-nav-offset) - 32px))!important;
 }
-#page-community .page-heading{
-    margin:0 auto 8px!important;
-    font-size:23px!important;
-    letter-spacing:.4px!important;
-    text-shadow:none!important;
-}
-#page-community .page-heading i{font-size:20px;margin-right:5px}
-#page-community .page-subheading{font-size:13px!important;color:#b7b2a8!important;margin-bottom:18px!important}
-#page-community .community-card{
-    width:100%!important;
-    max-width:360px!important;
-    padding:4px 12px 12px!important;
-    margin:0 auto!important;
-    border:1px solid rgba(255,255,255,.08)!important;
-    border-radius:16px!important;
-    background:rgba(15,15,15,.78)!important;
-    box-shadow:none!important;
-    -webkit-backdrop-filter:none!important;
-    backdrop-filter:none!important;
-}
-#page-community .community-card::after{display:none!important}
 #page-community .community-card .button{
-    justify-content:flex-start!important;
-    gap:12px!important;
-    min-height:48px!important;
-    margin:0!important;
-    padding:4px 8px!important;
-    font-size:14px!important;
-    font-weight:600!important;
-    color:#f4f2eb!important;
-    border:0!important;
-    border-bottom:1px solid rgba(255,255,255,.07)!important;
+    justify-content:center!important;
+    min-width:0;
+}
+#page-community .community-card .button::after{content:none!important}
+#page-community .community-card{margin-bottom:0!important}
+.nav-tab{justify-content:center!important;line-height:1.1!important}
+.nav-tab i{line-height:1!important;transform:none!important}
+.nav-tab span{line-height:1.15!important}
+#page-music .controls{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) 62px repeat(2,minmax(0,1fr))!important;
+    align-items:center!important;
+    justify-items:center!important;
+    gap:0!important;
+    max-width:304px!important;
+}
+#page-music #playModeButton{
+    position:static!important;
+    transform:none!important;
+    grid-column:1;
+    grid-row:1;
+    width:44px!important;
+    height:44px!important;
+}
+#page-music #prevButton{grid-column:2;grid-row:1}
+#page-music #playButton{grid-column:3;grid-row:1}
+#page-music #nextButton{grid-column:4;grid-row:1}
+#page-music #prevButton,#page-music #nextButton,#page-music #playModeButton{
+    background:transparent!important;border:0!important;box-shadow:none!important;
     border-radius:0!important;
-    background:transparent!important;
-    box-shadow:none!important;
-    -webkit-backdrop-filter:none!important;
-    backdrop-filter:none!important;
 }
-#page-community .community-card .button i{width:22px;font-size:18px!important}
-#page-community .community-card .button::after{
-    content:"";width:7px;height:7px;margin-left:auto;flex:none;
-    border-top:1.5px solid #888;border-right:1.5px solid #888;transform:rotate(45deg);
-}
-#page-community .web3-footer{margin:14px 0 0!important;font-size:10px;letter-spacing:2px}
-#page-community .web3-domain{margin:0!important}
+#page-music #progress::-webkit-slider-thumb{box-shadow:none!important}
+#page-music #progress::-moz-range-thumb{box-shadow:none!important}
 @media(max-width:345px){
     #page-library .catalog-tab{font-size:11px!important;gap:3px!important}
     #page-library .track-item,#page-library .track-item.instrumental-item{gap:7px!important}
-    #page-community .community-card .button{font-size:13px!important}
 }
 @media(orientation:landscape) and (max-height:560px){
     :root{--nav-height:54px}
@@ -4947,7 +4933,7 @@ body{
         </video>
         <div class="community-video-overlay" aria-hidden="true"></div>
 
-        <h2 class="page-heading"><i class="fa-solid fa-globe" aria-hidden="true"></i> COMMUNITY</h2>
+        <h2 class="page-heading">🌐 COMMUNITY</h2>
         <p class="page-subheading">Официальные страницы и сообщество ASIQPAI</p>
         <div class="community-card">
             <a class="button" href="https://asiqpai.site" target="_blank">
