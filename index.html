@@ -4570,7 +4570,7 @@ body .track-item-buy{
 :root{
     --nav-height:64px;
     --asiq-bottom-inset:max(0px,env(safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px));
-    --asiq-nav-offset:max(12px,var(--asiq-bottom-inset));
+    --asiq-nav-offset:max(24px,calc(var(--asiq-bottom-inset) + 8px));
     --asiq-side-gap:clamp(10px,3vw,16px);
 }
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -4580,6 +4580,23 @@ body{
 }
 .app-shell{min-height:0!important}
 .app-page{min-width:0;padding-bottom:8px}
+/* Center the music player within the usable area rather than the whole screen. */
+#page-music.active{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:calc(var(--asiq-viewport-height,100dvh) - var(--nav-height) - var(--asiq-nav-offset) - 32px);
+    padding:0 0 8px!important;
+}
+#page-music .player{
+    flex:none;
+    margin:0 auto!important;
+}
+@media(orientation:landscape) and (max-height:560px){
+    :root{--asiq-nav-offset:max(8px,var(--asiq-bottom-inset))}
+    #page-music.active{justify-content:flex-start}
+}
 .app-bottom-nav{
     bottom:var(--asiq-nav-offset)!important;
     width:min(calc(100% - 24px),412px)!important;
@@ -7302,6 +7319,7 @@ if(crown){
             const pageName = target.dataset.page;
             const viewportWidth = window.visualViewport?.width || window.innerWidth;
             const viewportHeight = window.visualViewport?.height || window.innerHeight;
+            document.documentElement.style.setProperty('--asiq-viewport-height', `${viewportHeight}px`);
             const isShortOrLandscape = viewportHeight < 590 || viewportWidth > viewportHeight;
             const reservedBottom = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
             const topPadding = parseFloat(getComputedStyle(document.body).paddingTop) || 0;
