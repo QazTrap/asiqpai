@@ -4916,6 +4916,13 @@ body::before{display:none!important}
 #asiq-trader-dialog .at-empty{padding:18px 8px;text-align:center;font-size:13px;color:#77736c}
 #asiq-trader-dialog .at-chart{height:108px;display:grid;place-items:center;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#eeeae2 27px,#eeeae2 28px);border-bottom:1px solid #eeeae2;color:#77736c;font-size:12px;text-align:center}
 @media(prefers-reduced-motion:reduce){#asiq-trader-open,.at-word-ai{animation:none!important;transition:none!important}}
+#asiq-trader-dialog .at-access{margin:20px 0 16px;padding:17px;border:1px solid #e7dcc2;border-radius:19px;background:linear-gradient(145deg,#fff,#faf6ec);text-align:left}
+#asiq-trader-dialog .at-access h3{margin:5px 0 6px;color:#171717;font-size:20px;font-weight:800;letter-spacing:-.4px}
+#asiq-trader-dialog .at-access p{margin:0 0 13px;color:#716b60;font-size:13px;line-height:1.5}
+#asiq-trader-dialog .at-access-button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:12px 14px;border:1px solid #d9c28d;border-radius:13px;background:linear-gradient(110deg,#f7e6b7,#e8cc8a)!important;color:#4e3914!important;font-size:14px;font-weight:750;cursor:not-allowed;box-sizing:border-box}
+#asiq-trader-dialog .at-access-button:disabled{opacity:.78}
+#asiq-trader-dialog .at-access-button span{white-space:nowrap}
+#asiq-trader-dialog #at-access-state{margin-top:9px;text-align:center}
 </style>
 </head>
 <body>
@@ -7696,6 +7703,13 @@ mountStudio({ apiUrl: API_URL });
   <div class="at-row"><span class="at-coin"><span class="at-coin-icon">T</span>TON / USDT</span><span>—</span></div>
   <div class="at-row"><span class="at-coin"><span class="at-coin-icon">S</span>SOL / USDT</span><span>—</span></div>
   <div class="at-section-title">AI Agent</div><div class="at-row"><span>Trading status</span><span class="at-status">Offline</span></div>
+  <section class="at-access" aria-labelledby="at-access-heading">
+    <div class="at-kicker">AI TRADER ACCESS</div>
+    <h3 id="at-access-heading">Unlock AI Trader</h3>
+    <p>Access to the AI trading agent when available. Trading capital is not included.</p>
+    <button type="button" class="at-access-button" disabled aria-describedby="at-access-state">Unlock access <span>⭐ 5,000</span></button>
+    <div id="at-access-state" class="at-muted">Coming soon · Payments are not yet available</div>
+  </section>
   <div class="at-section-title">Activity</div><div class="at-empty">No trading data available</div>
 </dialog>
 <script id="asiq-trader-ui">
