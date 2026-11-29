@@ -4885,6 +4885,28 @@ body::before{display:none!important}
 #page-community .community-card .button{background:#fff!important;border-color:#e8e8eb!important;color:#171717!important;box-shadow:none!important}
 #page-community .web3-footer{color:#f7df91!important;text-shadow:0 1px 5px rgba(0,0,0,.85)}
 </style>
+<style id="asiq-trader-web3">
+#page-home #asiq-trader-open{display:block;width:min(78vw,320px);padding:0;margin:0;border:0;background:transparent!important;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:manipulation;line-height:0;transform:perspective(650px) rotateX(5deg);transition:transform .18s ease;filter:drop-shadow(0 5px 4px rgba(105,65,8,.18))}
+#asiq-trader-open svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+.asiq-trader-letter{font-family:Impact,'Arial Black',system-ui,sans-serif;font-weight:1000;font-style:italic;font-size:44px;letter-spacing:-2px}
+#page-home #asiq-trader-open:active{transform:perspective(650px) rotateX(-9deg) scale(.96)}
+#asiq-trader-open:focus-visible{outline:2px solid #b27a13;outline-offset:5px;border-radius:8px}
+.asiq-trader-sheen{animation:asiqTraderSweep 4s ease-in-out infinite}
+.asiq-trader-spark{animation:asiqTraderSpark 2.8s ease-in-out infinite;transform-origin:center}
+@keyframes asiqTraderSweep{0%,25%{transform:translateX(-30px) skewX(-16deg)}60%,100%{transform:translateX(465px) skewX(-16deg)}}
+@keyframes asiqTraderSpark{0%,100%{opacity:.5}50%{opacity:1}}
+#asiq-trader-dialog{box-sizing:border-box;width:min(92vw,440px);max-height:80dvh;overflow:auto;padding:22px;border:1px solid #e8dfca;border-radius:22px;background:#fff;color:#171717;box-shadow:0 18px 80px #0003;font-family:system-ui,sans-serif}
+#asiq-trader-dialog:not([open]){display:none}
+#asiq-trader-dialog::backdrop{background:rgba(20,16,10,.38);backdrop-filter:blur(5px)}
+#asiq-trader-dialog .at-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#asiq-trader-dialog .at-head h2{margin:0;font-size:22px;color:#171717}
+#asiq-trader-dialog .at-close{border:0;background:transparent;color:#333;font-size:28px;min-width:44px;min-height:44px;cursor:pointer}
+#asiq-trader-dialog .at-card{padding:16px;margin:14px 0;border:1px solid #e9e3d6;border-radius:15px;background:#faf8f3}
+#asiq-trader-dialog .at-balance{font-size:32px;font-weight:800;color:#171717}
+#asiq-trader-dialog .at-muted{font-size:13px;color:#65615a;line-height:1.5}
+#asiq-trader-dialog .at-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;color:#171717}
+@media(prefers-reduced-motion:reduce){#asiq-trader-open,.asiq-trader-sheen,.asiq-trader-spark{animation:none!important;transition:none!important}.asiq-trader-sheen{display:none}}
+</style>
 </head>
 <body>
 <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
@@ -4896,7 +4918,24 @@ body::before{display:none!important}
             <button id="crown" type="button" aria-label="Tap the crown — visual effects only">
                 <img src="images/crow.png" class="logo home-backend-logo" alt="ASIQPAI" draggable="false">
             </button>
-            <div class="home-backend-title">ASIQPAI Backend v1.0</div>
+            <button id="asiq-trader-open" type="button" aria-label="Open AI Trader paper trading terminal" aria-haspopup="dialog">
+  <svg viewBox="0 0 340 96" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="asiqTraderGold" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fffde7"/><stop offset=".28" stop-color="#fff"/><stop offset=".51" stop-color="#ffe7a0"/><stop offset=".76" stop-color="#d7a22c"/><stop offset="1" stop-color="#a5610c"/></linearGradient>
+      <linearGradient id="asiqTraderEdge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0a4"/><stop offset=".48" stop-color="#b27a13"/><stop offset="1" stop-color="#754208"/></linearGradient>
+      <linearGradient id="asiqTraderShine" x1="0" x2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <clipPath id="asiqTraderClip"><text x="170" y="60" text-anchor="middle" class="asiq-trader-letter">AI TRADER</text></clipPath>
+    </defs>
+    <g transform="rotate(-4 170 48)">
+      <path d="M16 78 Q122 53 316 70 L289 76 Q131 68 59 90 L95 78Z" fill="#ac7419"/><path d="M31 76 Q157 51 322 66 L282 73 Q140 66 63 83Z" fill="#eec65f"/>
+      <text x="174" y="67" text-anchor="middle" class="asiq-trader-letter" fill="#3e2305" stroke="#3e2305" stroke-width="9" paint-order="stroke">AI TRADER</text>
+      <text x="172" y="64" text-anchor="middle" class="asiq-trader-letter" fill="#8d550a" stroke="#8d550a" stroke-width="8" paint-order="stroke">AI TRADER</text>
+      <text x="170" y="60" text-anchor="middle" class="asiq-trader-letter" fill="url(#asiqTraderGold)" stroke="url(#asiqTraderEdge)" stroke-width="5" paint-order="stroke">AI TRADER</text>
+      <g clip-path="url(#asiqTraderClip)"><rect class="asiq-trader-sheen" x="-95" y="0" width="88" height="96" fill="url(#asiqTraderShine)" transform="skewX(-16)"/></g>
+      <path d="M18 19l3 8 8 3-8 3-3 8-3-8-8-3 8-3z M321 12l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#d9a62f" class="asiq-trader-spark"/>
+    </g>
+  </svg>
+</button>
         </div>
 
         <div class="artist-card" id="submissionCard" aria-live="polite" data-paid-action hidden>
@@ -7652,6 +7691,18 @@ mountStudio({ apiUrl: API_URL });
     window.addEventListener("resize",resize);
     resize();
 })();
+</script>
+<dialog id="asiq-trader-dialog" aria-labelledby="asiq-trader-heading">
+  <div class="at-head"><h2 id="asiq-trader-heading">AI TRADER</h2><button type="button" class="at-close" id="asiq-trader-close" aria-label="Закрыть">×</button></div>
+  <div class="at-muted">PAPER TRADING · Тестовый терминал</div>
+  <div class="at-card"><div class="at-muted">Стартовый виртуальный баланс</div><div class="at-balance">1 000 USDT</div><div class="at-muted">Реальные средства не подключены</div></div>
+  <div class="at-row"><span>Прибыль / убыток</span><strong>0 USDT</strong></div>
+  <div class="at-row"><span>Закрытые сделки</span><strong>0</strong></div>
+  <div class="at-row"><span>Торговый агент</span><strong>Не запущен</strong></div>
+  <p class="at-muted">Интерфейс готовится к тестированию. Источник котировок, стратегия и журнал сделок ещё не подключены.</p>
+</dialog>
+<script id="asiq-trader-ui">
+(()=>{const open=document.getElementById("asiq-trader-open"),dialog=document.getElementById("asiq-trader-dialog"),close=document.getElementById("asiq-trader-close");if(!open||!dialog||!close)return;open.addEventListener("click",()=>{if(!dialog.open){dialog.showModal();try{window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light")}catch{}}});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});dialog.addEventListener("close",()=>open.focus({preventScroll:true}));})();
 </script>
 </body>
 </html>
