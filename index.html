@@ -7715,5 +7715,39 @@ mountStudio({ apiUrl: API_URL });
 <script id="asiq-trader-ui">
 (()=>{const open=document.getElementById("asiq-trader-open"),dialog=document.getElementById("asiq-trader-dialog"),close=document.getElementById("asiq-trader-close");if(!open||!dialog||!close)return;open.addEventListener("click",()=>{if(!dialog.open){dialog.showModal();try{window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light")}catch{}}});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});dialog.addEventListener("close",()=>open.focus({preventScroll:true}));})();
 </script>
+
+<style id="asiqpai-liquid-glass-v1">
+:root{--lg-edge:rgba(166,160,150,.43);--lg-surface:linear-gradient(155deg,rgba(255,255,255,.87),rgba(248,246,243,.62));--lg-shadow:inset 0 1px 1px rgba(255,255,255,.98),inset 0 -1px 1px rgba(170,158,138,.12),0 5px 17px rgba(55,43,25,.08)}
+html,body{background:radial-gradient(ellipse at 95% 0%,#f3eddf 0%,transparent 43%),radial-gradient(ellipse at 0% 70%,#e9edf5 0%,transparent 42%),#fff!important}
+#page-music .player,.artist-card,.license-card,.daily-reward-card,.withdraw-card,.presale-pass-card,.submission-modal-panel,.app-toast,.studio-card,#page-wallet .daily-reward-card,#page-wallet .withdraw-card,#asiq-trader-dialog .at-card,#asiq-trader-dialog .at-access{
+ background:var(--lg-surface)!important;border:1px solid var(--lg-edge)!important;box-shadow:var(--lg-shadow)!important;border-radius:23px!important
+}
+#page-music .player,.submission-modal-panel,.app-toast{-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+#page-music .player .controls{background:transparent!important}
+#page-music .player .player-cover-wrap{border-radius:20px!important}
+#page-library .catalog-tabs{background:rgba(239,238,235,.72)!important;border:1px solid var(--lg-edge);box-shadow:inset 0 1px 2px rgba(255,255,255,.9);border-radius:17px!important}
+#page-library .catalog-tab.active,#page-library .track-item,#page-library .track-item.instrumental-item{background:var(--lg-surface)!important;border-color:var(--lg-edge)!important;box-shadow:inset 0 1px 1px #fff,0 2px 5px rgba(55,43,25,.05)!important}
+#page-library .track-item.active{background:linear-gradient(145deg,#fffaf0,#f2e8cf)!important;border-color:#d7bd80!important}
+#page-wallet .asiq-wallet-card.asiq-bank-card{border-radius:24px!important;box-shadow:var(--lg-shadow),0 7px 20px rgba(106,78,24,.12)!important}
+#page-wallet .asiq-swap-button.asiq-bank-swap{background:linear-gradient(150deg,#3ca9df,#007fbd)!important;border-color:#007fbd!important;box-shadow:inset 0 1px 1px #ffffff80,0 5px 14px #006faa26!important}
+#page-wallet .asiq-bank-card .asiq-refresh-button,.artist-contact-button,.submission-type-button,.studio-link:not(.primary),#page-studio button:not(.primary),#asiq-trader-dialog .at-close{
+ background:var(--lg-surface)!important;border-color:var(--lg-edge)!important;box-shadow:inset 0 1px 1px #fff,0 2px 6px #34291b0c!important;border-radius:13px
+}
+.artist-button,.presale-pass-button,.daily-reward-button,.withdraw-button,.claim-button,.buy-button,#asiq-trader-dialog .at-access-button,#page-studio .primary{
+ box-shadow:inset 0 1px 1px #ffffffa0,0 3px 9px #34291b16!important;border-radius:15px
+}
+.submission-type-button.active,#page-studio button.active:not(.primary),#page-studio button[aria-pressed="true"]:not(.primary){background:linear-gradient(145deg,#fff9e7,#efdfb7)!important;border-color:#d0b570!important;color:#74591f!important}
+#page-community .community-card{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+#page-community .community-card .button{
+ background:linear-gradient(150deg,rgba(255,255,255,.33),rgba(255,255,255,.17))!important;border:1px solid rgba(255,255,255,.48)!important;color:#fff!important;border-radius:22px!important;box-shadow:inset 0 1px 1px #ffffff80,inset 0 -1px 1px #ffffff26,0 5px 15px #00000025!important;-webkit-backdrop-filter:blur(18px) saturate(145%)!important;backdrop-filter:blur(18px) saturate(145%)!important;text-shadow:0 1px 4px #0008
+}
+#page-community .community-card .button i{color:#ffe4a0!important}
+.app-bottom-nav{background:rgba(255,255,255,.75)!important;border-top:1px solid rgba(166,160,150,.25)!important;box-shadow:inset 0 1px 1px #fff,0 -5px 18px #30291e09!important;-webkit-backdrop-filter:blur(20px) saturate(145%)!important;backdrop-filter:blur(20px) saturate(145%)!important}
+/* Preserve safe-area geometry and avoid separate grey circles around tabs. */
+.app-bottom-nav .nav-tab,.app-bottom-nav .nav-tab.active{background:transparent!important;border:0!important;box-shadow:none!important}
+#page-community .community-card .button:active,.artist-contact-button:active,.studio-link:active{filter:brightness(.94)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#page-community .community-card .button{background:rgba(35,35,40,.85)!important}.app-bottom-nav{background:#fff!important}}
+@media(prefers-reduced-transparency:reduce){#page-community .community-card .button{background:#333!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.app-bottom-nav{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+</style>
 </body>
 </html>
