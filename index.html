@@ -22,7 +22,7 @@
 ">
 <meta
     name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
 >
 
 <title>Asiqpai Official</title>
@@ -4924,6 +4924,62 @@ body::before{display:none!important}
 #asiq-trader-dialog .at-access-button span{white-space:nowrap}
 #asiq-trader-dialog #at-access-state{margin-top:9px;text-align:center}
 </style>
+<style id="asiqpai-fullscreen-safe-layout">
+/* The WebView extends under Telegram's native controls in fullscreen.
+   System and Telegram content insets are separate; avoid counting the OS inset twice. */
+:root{
+    --asiq-safe-top:max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px));
+    --asiq-safe-left:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-left,0px));
+    --asiq-safe-right:max(env(safe-area-inset-right,0px),var(--tg-safe-area-inset-right,0px));
+    --asiq-top-inset:calc(var(--asiq-safe-top) + var(--tg-content-safe-area-inset-top,0px));
+    --asiq-bottom-inset:max(env(safe-area-inset-bottom,0px),calc(var(--tg-safe-area-inset-bottom,0px) + var(--tg-content-safe-area-inset-bottom,0px)));
+    --asiq-left-inset:calc(var(--asiq-safe-left) + var(--tg-content-safe-area-inset-left,0px));
+    --asiq-right-inset:calc(var(--asiq-safe-right) + var(--tg-content-safe-area-inset-right,0px));
+    --asiq-top-space:calc(var(--asiq-top-inset) + 10px);
+    --asiq-bottom-space:calc(var(--nav-height) + var(--asiq-nav-offset) + 16px);
+    --asiq-usable-height:max(0px,calc(var(--asiq-viewport-height,100dvh) - var(--asiq-top-space) - var(--asiq-bottom-space)));
+}
+html[data-asiq-fullscreen="true"]{
+    /* Reserve the native header while Telegram delivers its initial inset events. */
+    --asiq-top-inset: max(var(--asiq-fullscreen-header-fallback,0px),calc(var(--asiq-safe-top) + var(--tg-content-safe-area-inset-top,0px)));
+}
+body{
+    box-sizing:border-box;
+    min-height:var(--asiq-viewport-height,100dvh)!important;
+    padding-top:var(--asiq-top-space)!important;
+    padding-bottom:var(--asiq-bottom-space)!important;
+    padding-left:max(var(--asiq-side-gap),var(--asiq-left-inset))!important;
+    padding-right:max(var(--asiq-side-gap),var(--asiq-right-inset))!important;
+}
+body.app-scroll-locked{height:var(--asiq-viewport-height,100dvh)!important}
+.app-shell,.app-page{box-sizing:border-box}
+.app-bottom-nav{
+    padding-left:max(6px,var(--asiq-left-inset))!important;
+    padding-right:max(6px,var(--asiq-right-inset))!important;
+}
+#page-music.active{
+    min-height:var(--asiq-usable-height)!important;
+    padding:0!important;
+    justify-content:center;
+}
+#page-music .player{
+    box-sizing:border-box;
+    width:min(100%,380px,max(240px,calc(var(--asiq-usable-height) - 180px)))!important;
+}
+#page-community{min-height:var(--asiq-usable-height)!important}
+#page-home .home-backend-hero{min-height:min(620px,var(--asiq-usable-height))!important}
+#asiq-trader-dialog{
+    height:var(--asiq-viewport-height,100dvh);
+    max-height:var(--asiq-viewport-height,100dvh);
+    padding-top:calc(var(--asiq-top-inset) + 18px);
+    padding-bottom:calc(var(--asiq-bottom-inset) + 26px);
+    padding-left:max(18px,var(--asiq-left-inset));
+    padding-right:max(18px,var(--asiq-right-inset));
+}
+@media(orientation:landscape) and (max-height:560px){
+    #page-music.active{justify-content:flex-start}
+}
+</style>
 </head>
 <body>
 <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
@@ -7549,9 +7605,37 @@ if(crown){
     updateCommunityVideo(initialPage?.dataset.page || '');
     updatePageScroll(initialPage);
 
+    const telegramLayout = window.Telegram?.WebApp;
+    function syncTelegramLayout(){
+        const root = document.documentElement;
+        const fullscreen = telegramLayout?.isFullscreen === true;
+        root.dataset.asiqFullscreen = String(fullscreen);
+        const width = window.visualViewport?.width || window.innerWidth;
+        const height = window.visualViewport?.height || window.innerHeight;
+        const mobile = ['ios','android'].includes(telegramLayout?.platform);
+        const systemTop = Number(telegramLayout?.safeAreaInset?.top) || 0;
+        const contentTop = Number(telegramLayout?.contentSafeAreaInset?.top) || 0;
+        const fallback = fullscreen && mobile && !contentTop
+            ? (width > height ? 52 : Math.max(systemTop, telegramLayout.platform === 'ios' ? 47 : 24) + 44)
+            : 0;
+        root.style.setProperty('--asiq-fullscreen-header-fallback', fallback + 'px');
+        root.style.setProperty('--asiq-viewport-height', height + 'px');
+    }
+    syncTelegramLayout();
     const refreshScrollMode = () => {
+        syncTelegramLayout();
         updatePageScroll(document.querySelector('.app-page.active'));
     };
+    if(telegramLayout?.isVersionAtLeast?.('8.0')){
+        for(const eventName of ['safeAreaChanged','contentSafeAreaChanged','fullscreenChanged']){
+            try{ telegramLayout.onEvent(eventName, refreshScrollMode); }catch{}
+        }
+    }
+    try{
+        telegramLayout?.onEvent?.('viewportChanged', event => {
+            if(event?.isStateStable !== false) refreshScrollMode();
+        });
+    }catch{}
 
     window.addEventListener('resize', refreshScrollMode, {passive:true});
     window.visualViewport?.addEventListener(
